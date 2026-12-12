@@ -1,42 +1,37 @@
-# Fly.io configuration for the "Deploy on Fly.io" button.
-# See https://docs.langflow.org/deployment-fly
+# fly.toml app configuration file generated for langflow-wcsdvq on 2026-12-12T03:18:50Z
 #
-# Set LANGFLOW_SUPERUSER_PASSWORD as a secret before the first deploy.
-# Langflow doesn't start without it.
+# See https://docs.fly.io/reference/configuration for information about how to use this file.
+#
 
-app = "langflow"
-primary_region = "iad"
+app = 'langflow-wcsdvq'
+primary_region = 'iad'
 
 [build]
-  image = "langflowai/langflow:latest"
+  image = 'langflowai/langflow:latest'
 
 [env]
-  LANGFLOW_DATABASE_URL = "sqlite:////app/data/.cache/langflow/langflow.db"
-  LANGFLOW_LOG_LEVEL = "INFO"
+  LANGFLOW_DATABASE_URL = 'sqlite:////app/data/.cache/langflow/langflow.db'
+  LANGFLOW_LOG_LEVEL = 'INFO'
 
-# The SQLite database and the Langflow config directory live on this volume.
-[mounts]
-  source = "langflow_data"
-  destination = "/app/data"
+[[mounts]]
+  source = 'langflow_data'
+  destination = '/app/data'
 
-# Langflow takes about a minute to boot, so the Machine stays running
-# instead of stopping when idle.
 [http_service]
-  internal_port = 7860
+  internal_port = 8080
   force_https = true
-  auto_stop_machines = "off"
+  auto_stop_machines = 'off'
   auto_start_machines = true
   min_machines_running = 1
 
   [[http_service.checks]]
-    method = "GET"
-    path = "/health_check"
-    interval = "30s"
-    timeout = "10s"
-    grace_period = "1m"
+    interval = '30s'
+    timeout = '10s'
+    grace_period = '1m0s'
+    method = 'GET'
+    path = '/health_check'
 
-# Langflow needs at least 2 GB of RAM.
 [[vm]]
-  memory = "2gb"
-  cpu_kind = "shared"
-  cpus = 2
+  memory = '256mb'
+  cpu_kind = 'shared'
+  cpus = 1
