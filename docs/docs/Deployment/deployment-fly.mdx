@@ -1,0 +1,41 @@
+---
+title: Deploy Langflow on Fly.io
+description: Deploy Langflow to Fly.io from the Langflow repository's fly.toml file
+slug: /deployment-fly
+---
+
+This guide explains how to deploy Langflow on [Fly.io](https://fly.io/), a cloud platform that runs applications in virtual machines called Fly Machines.
+
+1. Create a Fly.io account.
+
+   Langflow requires at least 2 GB of RAM to run. The `fly.toml` file in the Langflow repository sets a 2 GB Machine with a 1 GB volume for the Langflow database.
+   For more information, see [Fly.io pricing](https://fly.io/pricing/).
+
+2. Follow this link to start a Langflow deployment on Fly.io:
+
+   [![Deploy on Fly.io](/logos/fly-deploy.svg)](https://fly.io/dashboard/personal/new?installation_id=&s=langflow-ai/langflow)
+
+3. Select the `langflow-ai/langflow` repository, and then click **Customize deploy**.
+
+4. Select **Copy this repository's fly.toml** so that Fly.io uses the Langflow configuration.
+
+5. In the **Secrets** section, add a secret named `LANGFLOW_SUPERUSER_PASSWORD`, and set its value to a strong password for the Langflow superuser.
+
+   Langflow doesn't start without this secret because the Langflow image requires authentication.
+   For more information, see [API keys and authentication](../Develop/api-keys-and-authentication.mdx).
+
+6. Start the deployment, and then wait for it to complete.
+
+7. Navigate to your Langflow instance at your deployment's public URL, such as `https://APP-NAME.fly.dev`, and then sign in as the `langflow` user with your superuser password.
+
+## Deploy with the Fly CLI
+
+To deploy from your terminal instead, install the [Fly CLI](https://fly.io/docs/flyctl/install/), and then run the following commands from the root of the Langflow repository:
+
+```bash
+fly launch --copy-config --no-deploy
+fly secrets set LANGFLOW_SUPERUSER_PASSWORD=SUPERUSER_PASSWORD
+fly deploy
+```
+
+Replace `SUPERUSER_PASSWORD` with a strong password for the Langflow superuser.

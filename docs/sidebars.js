@@ -326,6 +326,11 @@ module.exports = {
           items: [
             {
               type: "doc",
+              id: "Deployment/deployment-fly",
+              label: "Fly.io"
+            },
+            {
+              type: "doc",
               id: "Deployment/deployment-gcp",
               label: "Google Cloud Platform"
             },
